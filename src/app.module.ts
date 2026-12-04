@@ -17,6 +17,8 @@ import { OrderItemsModule } from './order_items/order_items.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { ShipmentsModule } from './shipments/shipments.module.js';
 import { BookAuthorsModule } from './book_authors/book_authors.module.js';
+import { RoleModule } from './role/role.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
 
 @Module({
   imports: [
@@ -46,7 +48,7 @@ import { BookAuthorsModule } from './book_authors/book_authors.module.js';
         password: configService.getOrThrow<string>('DB_PASSWORD'),
         database: configService.getOrThrow<string>('DB_DATABASE'),
         autoLoadEntities: true,
-        synchronize: configService.get<string>('NODE_ENV') === 'development',
+        synchronize: false,
       }),
     }),
     AuthorModule,
@@ -59,6 +61,8 @@ import { BookAuthorsModule } from './book_authors/book_authors.module.js';
     PaymentsModule,
     ShipmentsModule,
     BookAuthorsModule,
+    RoleModule,
+    PermissionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
