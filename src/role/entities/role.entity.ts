@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { RolePermission } from "../../permissions/entities/role_permissions.entity.js";
 
 @Entity({name:'role'})
 export class Role{
@@ -9,6 +10,9 @@ export class Role{
         
     @Column({type: 'varchar',nullable: true})
         description: string | null;
+    
+    @OneToMany(() => RolePermission, (rolePermission) => rolePermission.role)
+        rolePermissions: RolePermission[];
 
     @CreateDateColumn({name: 'created_at'})
         createdAt: Date;
