@@ -4,7 +4,7 @@ import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedCol
 export class Permissions{
     @PrimaryGeneratedColumn('uuid')
         id: string;
-    @Column({type: 'varchar', length: 65})
+    @Column({type: 'varchar', length: 65, unique: true})
         name: string;
     @Column({type: 'varchar',nullable: true})
         description: string | null;

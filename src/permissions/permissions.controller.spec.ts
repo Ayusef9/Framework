@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { PermissionsController } from './permissions.controller.js';
+import { PermissionsService } from './permissions.service.js';
 
 describe('PermissionsController', () => {
   let controller: PermissionsController;
@@ -7,6 +8,7 @@ describe('PermissionsController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [PermissionsController],
+      providers: [{ provide: PermissionsService, useValue: {} }],
     }).compile();
 
     controller = module.get<PermissionsController>(PermissionsController);

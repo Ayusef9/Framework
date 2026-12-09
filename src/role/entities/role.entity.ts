@@ -5,7 +5,7 @@ import { RolePermission } from "../../permissions/entities/role_permissions.enti
 export class Role{
     @PrimaryGeneratedColumn('uuid')
         id: string;
-    @Column({type: 'varchar', length: 65})
+    @Column({type: 'varchar', length: 65, unique: true})
         name: string;
         
     @Column({type: 'varchar',nullable: true})
